@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Promo Desk · Guide</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2317140f'/%3E%3Cpath d='M12 9l11 7-11 7z' fill='%23b3261e'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head><body>
+<header class="bar"><div class="logo"><i></i>Promo Desk</div><nav><a href="index.html">Desk</a><a href="guide.html" class="on">Guide</a></nav><button class="g sm" id="theme" style="margin-left:auto" aria-label="Switch light or dark">theme</button></header>
+<div class="doc">
+<h1><small>Interactive README</small>How Promo Desk finds a promo</h1>
+<p class="lede">A promo is 20–60 seconds that grabs a stranger in the first 3 seconds, ends before the answer, and makes sense with no backstory. This page lets you poke at each decision the tool makes, on an invented demo show, so every claim here is something you can see change.</p>
+<div class="toc"><a href="#watch">Watch it work</a><a href="#hook">Try your own hook</a><a href="#scores">What the scores mean</a><a href="#fails">Where it fails</a><a href="#scale">New shows</a><a href="#model">Swap the model</a><a href="#deploy">Deploy</a><a href="#disclose">AI disclosure</a></div>
+
+<h2 id="watch"><em>01</em>Watch it work</h2>
+<p>Four steps, on the demo episodes (original, invented, not Kuku content). Pick a step.</p>
+<div class="steps" id="steps"><button data-s="0" class="on">1 Parse</button><button data-s="1">2 Cut</button><button data-s="2">3 Score</button><button data-s="3">4 Select</button></div>
+<div class="panel" id="stepview"></div>
+
+<h2 id="hook"><em>02</em>Try your own hook</h2>
+<p>Rewrite the opening line of the best demo clip and see its hook score react. This is the whole idea behind the hook score: words, delivery and punctuation in the first 3.5 seconds.</p>
+<div class="panel" id="hookpg"></div>
+
+<h2 id="scores"><em>03</em>What the scores mean</h2>
+<div class="faq" id="faq-scores"></div>
+
+<h2 id="fails"><em>04</em>Where it fails</h2>
+<p>Found by reading the output on the real 50 episodes, not by trusting the scores. A tool that hides these is worse than one that has them.</p>
+<div class="faq" id="faq-fails"></div>
+
+<h2 id="scale"><em>05</em>A new show tomorrow</h2>
+<div class="panel check" id="scale"></div>
+
+<h2 id="model"><em>06</em>Swap the model</h2>
+<p>The rules do a cheap first pass over every possible clip. An LLM then judges only the top N, which keeps cost bounded. The model is a text box, not a code change.</p>
+<table><tr><th>Provider</th><th>Model field</th><th>Key</th></tr>
+<tr><td>Anthropic</td><td>any Messages-API model id</td><td>paste in the Desk sidebar</td></tr>
+<tr><td>OpenAI-compatible</td><td>model id + optional base URL (OpenRouter, local servers…)</td><td>paste in the Desk sidebar</td></tr>
+<tr><td>Gemini</td><td>any generateContent model id</td><td>paste in the Desk sidebar</td></tr></table>
+<p class="mono" style="font-size:12px;color:var(--mute)">The key stays in the tab's memory. Transcripts of the re-scored clips go to the provider. For the command-line version: <code>python run.py --scorer llm --provider anthropic --model &lt;id&gt;</code>.</p>
+
+<h2 id="deploy"><em>07</em>Put it online</h2>
+<p>This is a static site: no server, no build step, no framework. Any of these works.</p>
+<div id="cmds"></div>
+<div class="panel check" id="deploychk"></div>
+
+<h2 id="disclose"><em>08</em>Your AI disclosure (draft here)</h2>
+<p>The brief asks which AI tools were used and one place the AI got it wrong. Only you can fill this in truthfully. It saves in this browser, so copy it into your document.</p>
+<div class="panel"><textarea id="disc" rows="9" placeholder="Tools used (and for what):&#10;&#10;One place the AI got it wrong, how I caught it, what I changed:"></textarea></div>
+</div>
+<script src="js/engine.js"></script><script src="js/demo.js"></script><script src="js/guide.js"></script>
+</body></html>

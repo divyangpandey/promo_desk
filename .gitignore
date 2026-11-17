@@ -1,0 +1,4 @@
+episodes/
+*.txt
+!eval/*.txt
+.vercel/

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Promo Desk</title>
+<meta name="description" content="Find 20-60s promo clips in timestamped microdrama screenplays. Runs entirely in your browser.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2317140f'/%3E%3Cpath d='M12 9l11 7-11 7z' fill='%23b3261e'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head><body>
+<header class="bar">
+  <div class="logo"><i></i>Promo Desk</div>
+  <nav><a href="index.html" class="on">Desk</a><a href="guide.html">Guide</a></nav>
+  <span class="chip" title="Screenplays are parsed and scored locally. Nothing is uploaded unless you turn on LLM re-scoring.">● runs in your browser</span>
+  <button class="g sm" id="menu" aria-label="Open settings">Settings</button><button class="g sm" id="theme" aria-label="Switch light or dark">theme</button>
+</header>
+<div class="layout">
+<aside>
+  <h3>1 · Screenplays</h3>
+  <div id="drop">Drop episode .txt files<br><span class="mono" style="color:var(--mute);font-size:11px">or click to choose</span><input id="file" type="file" multiple accept=".txt,text/plain" hidden></div>
+  <div class="row" style="margin-top:8px"><button class="g sm" id="demo">Try demo episodes</button><button class="g sm" id="clear">Clear</button></div>
+  <h3>2 · Clip rules</h3>
+  <div class="row"><label>per episode</label><input type="range" id="pe" min="1" max="5" value="2"><output id="pe_o">2</output></div>
+  <div class="row"><label>min length</label><input type="range" id="mn" min="10" max="40" value="20"><output id="mn_o">20s</output></div>
+  <div class="row"><label>max length</label><input type="range" id="mx" min="30" max="90" value="60"><output id="mx_o">60s</output></div>
+  <h3>3 · What matters? <button class="g sm" id="wreset" style="float:right;margin-top:-4px">reset</button></h3>
+  <div class="row"><label>hook</label><input type="range" id="w_hook" min="0" max="100" value="35"><output id="w_hook_o"></output></div>
+  <div class="row"><label>cliffhanger</label><input type="range" id="w_cliff" min="0" max="100" value="35"><output id="w_cliff_o"></output></div>
+  <div class="row"><label>standalone</label><input type="range" id="w_stand" min="0" max="100" value="20"><output id="w_stand_o"></output></div>
+  <div class="row"><label>pacing</label><input type="range" id="w_pace" min="0" max="100" value="10"><output id="w_pace_o"></output></div>
+  <p class="mono" style="font-size:11px;color:var(--mute);margin:4px 0">Drag a weight and the ranking re-sorts live. Flags that mean a viewer would be lost still subtract a full point.</p>
+  <details><summary>4 · LLM re-score (optional)</summary>
+    <div class="warn">Turning this on sends clip transcripts to the provider you choose. Check that is allowed for confidential material first.</div>
+    <div class="row"><label>provider</label><select id="prov"><option value="anthropic">Anthropic</option><option value="openai">OpenAI-compatible</option><option value="gemini">Gemini</option></select></div>
+    <div class="row"><label>model</label><input type="text" id="model" placeholder="model id"></div>
+    <div class="row" id="baseRow" hidden><label>base URL</label><input type="text" id="base" placeholder="https://api.openai.com/v1"></div>
+    <div class="row"><label>API key</label><input type="password" id="key" placeholder="kept in memory only" autocomplete="off"></div>
+    <div class="row"><label>top N</label><input type="range" id="topn" min="3" max="40" value="12"><output id="topn_o">12</output></div>
+    <div class="row"><button id="llmgo" disabled>Re-score top N</button><button class="g sm" id="llmclr">drop LLM scores</button></div>
+    <div class="mono" id="llmst" style="font-size:11px;color:var(--mute)"></div>
+  </details>
+</aside>
+<main>
+  <div class="tabs" id="tabs"><button data-t="ranked" class="on">Ranked</button><button data-t="episode">Episode view</button><button data-t="review">Review &amp; eval</button><button data-t="export">Export</button></div>
+  <div class="status" id="status"></div>
+  <div id="view"></div>
+</main>
+</div>
+<script src="js/engine.js"></script><script src="js/demo.js"></script><script src="js/llm.js"></script><script src="js/app.js"></script>
+</body></html>
